@@ -1,48 +1,32 @@
-# 🛒 Grocery Price Checker – Compare Supermarket Prices in the UK
+# PriceHunt
 
-🚀 **Find the best deals across UK supermarkets in real time!**  
+A web app that compares grocery prices between UK supermarkets. A personal project and still in progress.
 
-Grocery Price Checker is a web application that helps users compare product prices across multiple UK supermarkets, including **Tesco, ASDA, Sainsbury’s, and more**. This tool allows users to **find the best deals, track discounts, and optimize their grocery shopping**.
+## What it does
 
----
+- Browse products by category, see each shop's price and open a product page
+- Create an account, sign in, reset a forgotten password by email, and edit a profile
+- Read reviews, or leave one (it appears after approval)
 
-## 🌟 Features
+The product data is a snapshot collected by the scrapers in `backend/scrappers`, not a live feed from the supermarkets.
 
-✅ **Search for any grocery item** and see prices from different supermarkets  
-✅ **Compare prices** across Tesco, ASDA, Sainsbury’s, Lidl, Waitrose, and more  
-✅ **Filter by price, brand, and discounts** to get the best deals  
-✅ **Create a shopping list** and find where to buy the cheapest combination of products  
-✅ **Get notified** when the price drops for your favorite items  
-✅ **View a map** of nearby stores with the best prices (Google Maps API)  
+## How it is built
 
----
+| Part | Built with |
+| --- | --- |
+| `frontend` | React 19, Vite, Redux Toolkit, React Router, React Hook Form, Yup, MUI, Tailwind CSS |
+| `backend` | Node.js, Express, Prisma with PostgreSQL, express-validator, bcrypt, signed tokens (jose), Nodemailer |
+| Scrapers | Puppeteer for shops and discounts; Cheerio for a crawler that follows category links, keeps its place between runs and waits between requests |
+| Hosting | Vercel: a static front end and one serverless function for the API |
 
-## 🏗 Tech Stack
+## Run it
 
-### 🔹 Frontend
-- **React.js** – for fast, server-side rendering  
-- **Tailwind CSS** – for a responsive and modern UI  
+```sh
+git clone https://github.com/prkomb/pet-grocery-price-checker.git
+cd pet-grocery-price-checker
 
-### 🔹 Backend
-- **Node.js (Express.js)** – API handling product search and price comparison  
-- **PostgreSQL / Firebase** – for storing product data and user shopping lists  
+cd backend && npm install && npm start    # needs a .env with DATABASE_URL and DIRECT_URL (PostgreSQL)
+cd ../frontend && npm install && npm start
+```
 
-### 🔹 APIs & Integrations
-- **Tesco API** – fetches real-time product data  
-- **Sainsbury’s API** – fetches prices and discounts  
-- **Google Maps API** – shows store locations and routes  
-- **(Future) ASDA API or Web Scraping** – for additional price comparison  
-
-### 🔹 Hosting & Deployment
-- **Frontend:** Vercel  
-- **Backend:** Render / Railway  
-- **Database:** Supabase / Firebase  
-
----
-
-## 🚀 Setup & Installation
-
-### 🔧 **1. Clone the Repository**
-```bash
-git clone https://github.com/your-username/grocery-price-checker.git
-cd grocery-price-checker
+To collect fresh products: `npm run crawl` in `backend`. Add `-- --max-categories=5` for a short run.
